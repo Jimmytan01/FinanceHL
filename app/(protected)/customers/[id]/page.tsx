@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Edit, Eye } from "lucide-react";
+import { ArrowLeft, Download, Edit, Eye } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import {
@@ -156,10 +156,16 @@ export default async function CustomerDetailPage({
             Ringkasan bon bulan {selectedMonthLabel} {year}.
           </p>
         </div>
-        <ButtonLink href={`/customers/${params.id}/edit`} variant="secondary">
-          <Edit aria-hidden="true" size={20} />
-          Edit Customer
-        </ButtonLink>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/customers" variant="secondary">
+            <ArrowLeft aria-hidden="true" size={20} />
+            Kembali
+          </ButtonLink>
+          <ButtonLink href={`/customers/${params.id}/edit`} variant="secondary">
+            <Edit aria-hidden="true" size={20} />
+            Edit Customer
+          </ButtonLink>
+        </div>
       </div>
 
       <form className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-[1fr_1fr_auto]">
