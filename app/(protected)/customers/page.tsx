@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Edit, Plus, Search } from "lucide-react";
+import { Edit, Eye, Plus, Search } from "lucide-react";
 
 import { softDeleteCustomer } from "@/app/(protected)/customers/actions";
 import { ButtonLink } from "@/components/ui/button";
@@ -119,7 +119,7 @@ export default async function CustomersPage({
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div>
                   <Link
-                    href={`/customers/${customer.id}/edit`}
+                    href={`/customers/${customer.id}`}
                     className="text-xl font-bold text-slate-900 hover:text-blue-700"
                   >
                     {customer.nama}
@@ -147,6 +147,13 @@ export default async function CustomersPage({
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                  <ButtonLink
+                    href={`/customers/${customer.id}`}
+                    variant="secondary"
+                  >
+                    <Eye aria-hidden="true" size={20} />
+                    Detail
+                  </ButtonLink>
                   <ButtonLink
                     href={`/customers/${customer.id}/edit`}
                     variant="secondary"
