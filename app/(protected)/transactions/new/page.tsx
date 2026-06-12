@@ -20,7 +20,18 @@ function todayInJakarta(): string {
   return `${year}-${month}-${day}`;
 }
 
-export default async function NewTransactionPage() {
+interface NewTransactionPageProps {
+  searchParams?: {
+    bonus?: string;
+    customerId?: string;
+  };
+}
+
+export default async function NewTransactionPage({
+  searchParams,
+}: NewTransactionPageProps) {
+  const isBonusFlow = searchParams?.bonus === "1";
+  const selectedCustomerId = searchParams?.customerId ?? "";
   const supabase = createClient();
   const [{ data: customers, error: customerError }, { data: products, error: productError }] =
     await Promise.all([
@@ -73,12 +84,12 @@ export default async function NewTransactionPage() {
   const initialValues: TransactionFormValues = {
     nomorBon: "",
     tanggal: todayInJakarta(),
-    customerId: "",
+    customerId: selectedCustomerId,
     ongkir: 0,
     status: "Piutang",
     paymentDate: null,
     deskripsi: null,
-    isBonus: false,
+    isBonus: isBonusFlow,
     lines: [{ productId: "", quantity: 1 }],
   };
 
@@ -86,10 +97,12 @@ export default async function NewTransactionPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-          Tambah Bon
+          {isBonusFlow ? "Tambah Bon Bonus" : "Tambah Bon"}
         </h1>
         <p className="mt-1 text-base text-slate-600">
-          Pilih customer, barang, ongkir, dan status pembayaran.
+          {isBonusFlow
+            ? "Barang bonus gratis. Ongkir tetap ditagihkan jika diisi."
+            : "Pilih customer, barang, ongkir, dan status pembayaran."}
         </p>
       </div>
       <TransactionForm
